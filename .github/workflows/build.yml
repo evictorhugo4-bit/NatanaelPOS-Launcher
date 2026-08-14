@@ -1,0 +1,29 @@
+name: Compilar Natanael-POS.exe
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar exe autocontenido
+        run: dotnet publish NatanaelPOS.csproj -c Release
+
+      - name: Subir exe como artefacto descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Natanael-POS-exe
+          path: bin/Release/net8.0-windows/win-x64/publish/Natanael-POS.exe
+          if-no-files-found: error
